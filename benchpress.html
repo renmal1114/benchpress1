@@ -1,0 +1,37 @@
+<select id="weight"></select>
+<input type="number" id="bench" step="0.1" min="0" placeholder="例: 60.5">
+<button onclick="evaluate()">評価する</button>
+<div id="result"></div>
+
+<script>
+  // ページロード時に体重選択肢を追加
+  const weightSelect = document.getElementById('weight');
+  for (let w = 50; w <= 100; w += 5) {
+    const option = document.createElement('option');
+    option.value = w;
+    option.textContent = `${w} kg`;
+    weightSelect.appendChild(option);
+  }
+
+  function evaluate() {
+    const weight = parseFloat(document.getElementById('weight').value);
+    const bench = parseFloat(document.getElementById('bench').value);
+    let rating = "";
+
+    if (isNaN(bench) || bench <= 0) {
+      rating = "ベンチプレスの重量を正しく入力してください";
+    } else if (bench < weight * 0.5) {
+      rating = "初心者";
+    } else if (bench >= weight && bench < weight * 1.5) {
+      rating = "中級者";
+    } else if (bench >= weight * 1.5 && bench < weight * 2) {
+      rating = "上級者";
+    } else if (bench >= weight * 2) {
+      rating = "エリート";
+    } else {
+      rating = "初心者";
+    }
+
+    document.getElementById('result').textContent = `評価: ${rating}`;
+  }
+</script>
